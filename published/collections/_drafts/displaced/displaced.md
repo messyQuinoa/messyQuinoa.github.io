@@ -1,0 +1,6 @@
+---
+layout: novel
+slug:  displaced
+---
+
+

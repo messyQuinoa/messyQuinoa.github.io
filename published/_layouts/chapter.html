@@ -1,0 +1,76 @@
+---
+layout: default
+---
+
+{% if site.data.menu %}
+  {% include menu.html %}
+{% else %}
+  {% include back-link.html %}
+{% endif %}
+
+{% for novel in site.novels %}
+  {% if novel.slug == page.slug %}
+    {% assign curr_novel = novel %}
+  {% endif %}
+{% endfor %}
+
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting" id="main" role="article" aria-label="Content">
+
+  {% include get_novel_metadata.html slug=page.slug %}
+  {% if novel_metadata.full-title %}
+    <h4>      
+      <a href="{{curr_novel.url}}">{{ novel_metadata.full-title }}</a> > Volume {{ page.volume }} - Chapter {{ page.chapter }}
+    </h4>
+  {% endif %}
+
+  <div class="post-content e-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <div class="post-meta">
+    {% if page.author %}
+      <div itemprop="author">{{ page.author }}</div>
+    {% endif %}
+    <time class="post-date dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
+  </div>
+
+  {% if site.disqus.shortname %}
+    {% include disqus-comments.html %}
+  {% endif %}
+
+  {% assign filtered_chapters = site.chapters | where: "slug", page.slug %}
+  {% assign next_chapter = nil %}
+  {% assign prev_chapter = nil %}
+  
+  {% for chapter in filtered_chapters %}
+    {% if chapter.url == page.url %}
+      {% unless forloop.first %}
+        {% assign prev_index = forloop.index0 | minus: 1 %}
+        {% assign prev_chapter = filtered_chapters[prev_index] %}
+      {% endunless %}
+      {% unless forloop.last %}
+        {% assign next_index = forloop.index0 | plus: 1 %}
+        {% assign next_chapter = filtered_chapters[next_index] %}
+      {% endunless %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+
+</article>
+
+<div style="display: flex; justify-content: space-between; width: 100%;">
+  {% if prev_chapter %}
+    <a href="{{ prev_chapter.url }}" class="back-link">Previous: Chapter {{ prev_chapter.chapter }}</a>
+  {% else %}
+    <span></span> <!-- Empty placeholder to maintain spacing -->
+  {% endif %}
+  
+  {% if next_chapter %}
+    <a href="{{ next_chapter.url }}" class="back-link">Next: Chapter {{ next_chapter.chapter }}</a>
+  {% else %}
+    <span></span> <!-- Empty placeholder to maintain spacing -->
+  {% endif %}
+</div>
+
+
