@@ -18,25 +18,27 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: The World of messyQuinoa
-email: messyquinoa@gmail.com
+title: Light novels by messyQuinoa
+email: 
 description: >- # this means to ignore newlines until "baseurl:"
-  Light novels by messyQuinoa
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
+default_image: /assets/messyQuinoa-white.png
+favicon: /favicon.ico
+apple_touch_icon: /apple-touch-icon.png
 
 collections:
   novels:
     novel: true
     output: true
+    permalink: /:path/
   chapters:
     output: true
+    permalink: /:path/
 
 collections_dir: collections
-show_summary: true
 
 # Build settings
-theme: hitchens-theme
 plugins:
   - jekyll-feed
 

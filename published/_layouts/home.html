@@ -2,55 +2,25 @@
 layout: default
 ---
 
-{% if site.data.menu %}
-  {% include menu.html %}
-{% else %}
-  {% include back-link.html %}
-{% endif %}
-
-<header class="site-masthead">
-  {% include menu.html %}
-  {% if site.title %}
-    <h2>
-      {{ site.title }}
-    </h2>
-  {% endif %}
-  {% if site.description %}
-    <h3>
-      {{ site.description }}
-    </h3>
-  {% endif %}
-</header>
-
 <main class="home" id="main" role="main" aria-label="Content">
 
-  <h1 class="content-title divided">
-      Titles
-  </h1>
-  
-  <ul class="post-list">
+  <div class="chapter-bread-crumb">
+    <h1>
+      {{ site.title }}
+    </h1>
+  </div>
 
+  <div class=".grid-container-fluid novel-list">
     {% for novel in site.novels %}
-      {% include get_novel_metadata.html slug=novel.slug %}
-      <li>
-        <a href="{{ novel.url | absolute_url }}" class="post-link">
-          <div class="post-link__heading">
-            {% unless novel_metadata.full-title == "" %}
-              <h1 class="post-link__title">
-                {{ novel_metadata.full-title }}
-              </h1>
-            {% else %}
-              <h1 class="post-link__title">      
-                Untitled
-              </h1>
-            {% endunless %}
-            {% if site.show_summary == true %}
-              {{ novel_metadata.summary }}
-            {% endif %}
-          </div>
-        </a>
-      </li>
+      <div>
+        <a href="{{ novel.url | absolute_url }}"><img src={{ novel.cover-thumbnail }} alt="{{novel.full-title}}"></a>
+        <p>
+          <a href="{{ novel.url | absolute_url }}">{{ novel.full-title }}</a>
+        </p>
+      </div>
     {% endfor %}
-  </ul>
-    
+  </div>    
+
 </main>
+
+<hr class="brand">

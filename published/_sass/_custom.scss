@@ -1,0 +1,155 @@
+.home {
+  max-width: min(95vw, 80rem); /* or 1200px, or 80rem */
+  margin: auto;
+  padding: 1em 6vw 1em 6vw;
+}
+
+.chapter {
+  background: $light-mode-reading-background;
+  margin: 1em auto;
+  max-width: 40rem;
+  padding: 1em 1em;
+  box-sizing: border-box;
+}
+
+/* Automatically switches when system is in dark mode */
+@media (prefers-color-scheme: dark) {
+  .chapter {
+    background: $dark-mode-reading-background;
+  }
+}
+
+.chapter pre {
+  background: $light-mode-highlight !important;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  padding: 0.5em 0.5em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chapter pre {
+    background: $dark-mode-highlight !important;
+  }
+}
+
+.site-credits {
+  margin: 0 auto 2em;
+  padding: 0 2em;
+  text-align: center;
+  color: $muted-text-color;
+  font-size: .6em;
+}
+
+.novel-list {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.novel-list a {
+  display: block;
+  width: 200px;
+  margin: auto;
+}
+
+.novel-list p {
+  max-width:100%;
+  margin: 10px 10px 10px 30px;
+  font-size: 1.2em;
+  text-align: center;
+}
+
+.novel-list img {
+  width: 100%;
+  height: 300px;
+  margin: 10px;
+  object-fit: cover;
+}
+
+.novel-info {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  max-width: min(95vw, 50rem);
+  margin-bottom: 2em;
+}
+
+.novel-info img {
+  max-width: 300px;
+  width: 100%;
+  flex-shrink: 0;
+  vertical-align: top;
+  object-fit: cover;
+}
+
+@media (max-width: $on-bigphone) {
+  .novel-info {
+    flex-direction: column;
+  }
+}
+
+.novel-meta {
+  color: $muted-text-color;
+  font-size: .8em;
+}
+
+.grid-container-fluid {
+  clear: left;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: $on-bigphone) {
+  .grid-container-fluid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.chapter-bread-crumb {
+  display: inline-block;
+  font-size: .75em;
+  padding-top: 1em;
+  padding-bottom: 1em;
+  padding-left: 0;
+  padding-right: 0;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.width-controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.width-controls button {
+  background: none;
+  border: 1px solid $muted-text-color;
+  padding: 4px 8px;
+  margin: 0 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+  color: inherit;
+}
+
+.width-controls button:hover {
+  background: #f0f0f0;
+  color: $muted-text-color;
+}
+
+.chapter-link {
+  display: inline-block;
+  font-size: .75em;
+  padding: 1em;
+  font-family: inherit;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+hr.brand {
+  @include divider;
+}

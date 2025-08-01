@@ -1,47 +1,55 @@
 ---
 layout: default
 ---
-
-{% if site.data.menu %}
-  {% include menu.html %}
-{% else %}
-  {% include back-link.html %}
-{% endif %}
-
 {% for novel in site.novels %}
   {% if novel.slug == page.slug %}
     {% assign curr_novel = novel %}
   {% endif %}
 {% endfor %}
 
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting" id="main" role="article" aria-label="Content">
 
-  {% include get_novel_metadata.html slug=page.slug %}
-  {% if novel_metadata.full-title %}
-    <h4>      
-      <a href="{{curr_novel.url}}">{{ novel_metadata.full-title }}</a> > Volume {{ page.volume }} - Chapter {{ page.chapter }}
-    </h4>
-  {% endif %}
+<main class="home">
 
-  <div class="post-content e-content" itemprop="articleBody">
+    <div class="chapter-bread-crumb">
+      {% assign current_novel = site.novels | where: "slug", page.slug | first %}
+      {% if current_novel %}
+        <h2>
+          <a href="{{ "/" | prepend: site.baseurl }}">Home > </a>
+          <a href="{{curr_novel.url}}">{{ current_novel.full-title }} > </a>
+          Volume {{ page.volume }} - Chapter {{ page.chapter }}
+        </h2>
+    {% endif %}
+  </div>
+
+  <div class="width-controls">
+    <button onclick="setWidth('30rem')">Narrow</button>
+    <button onclick="setWidth('40rem')">Medium</button>
+    <button onclick="setWidth('50rem')">Wide</button>
+  </div>
+
+<script>
+  function setWidth(width) {
+    document.querySelector('.chapter').style.maxWidth = width;
+    localStorage.setItem('textWidth', width);
+  }
+
+  // Apply saved width on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    const saved = localStorage.getItem('textWidth');
+    if (saved) {
+      document.querySelector('.chapter').style.maxWidth = saved;
+    }
+  });
+</script>
+
+  <div class="chapter">
     {{ content }}
   </div>
-
-  <div class="post-meta">
-    {% if page.author %}
-      <div itemprop="author">{{ page.author }}</div>
-    {% endif %}
-    <time class="post-date dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
-  </div>
-
-  {% if site.disqus.shortname %}
-    {% include disqus-comments.html %}
-  {% endif %}
 
   {% assign filtered_chapters = site.chapters | where: "slug", page.slug %}
   {% assign next_chapter = nil %}
   {% assign prev_chapter = nil %}
-  
+
   {% for chapter in filtered_chapters %}
     {% if chapter.url == page.url %}
       {% unless forloop.first %}
@@ -56,21 +64,25 @@ layout: default
     {% endif %}
   {% endfor %}
 
+  <div style="display: flex; justify-content: space-between; width: 100%;">
+    {% if prev_chapter %}
+      <a href="{{ prev_chapter.url }}" class="chapter-link">Previous: Chapter {{ prev_chapter.chapter }}</a>
+    {% else %}
+      <span></span> <!-- Empty placeholder to maintain spacing -->
+    {% endif %}
+    
+    {% if next_chapter %}
+      <a href="{{ next_chapter.url }}" class="chapter-link">Next: Chapter {{ next_chapter.chapter }}</a>
+    {% else %}
+      <span></span> <!-- Empty placeholder to maintain spacing -->
+    {% endif %}
+  </div>
 
-</article>
+</main>
 
-<div style="display: flex; justify-content: space-between; width: 100%;">
-  {% if prev_chapter %}
-    <a href="{{ prev_chapter.url }}" class="back-link">Previous: Chapter {{ prev_chapter.chapter }}</a>
-  {% else %}
-    <span></span> <!-- Empty placeholder to maintain spacing -->
-  {% endif %}
-  
-  {% if next_chapter %}
-    <a href="{{ next_chapter.url }}" class="back-link">Next: Chapter {{ next_chapter.chapter }}</a>
-  {% else %}
-    <span></span> <!-- Empty placeholder to maintain spacing -->
-  {% endif %}
-</div>
+
+<hr class="brand">
+
+
 
 

@@ -1,10 +1,17 @@
-$brand-color:         #85aabc;
-$highlight:           lighten($brand-color, 35%);
-$text-color:          #37454d;
-$muted-text-color:    #666b6d;
-$font-family:         "EB Garamond", Garamond, "Times New Roman", serif;
+$light-mode-background: #ffffff;
+$light-mode-reading-background: #ffffff;
+$light-mode-highlight: #d2d2d2;
+$light-mode-text: #000000;
+$dark-mode-background: #525252;
+$dark-mode-reading-background: #525252;
+$dark-mode-highlight: #393939;
+$dark-mode-text: #dbdbdb;
+$muted-text-color:    #909090;
+$font-family:         Noto Sans,Open Sans,open-sans,Helvetica Neue,Helvetica,Roboto,Arial,sans-serif;
+$fixed-width-font:    SF Mono, Consolas, monospace;
+$brand-divider:       url(#{$asset_url}/messyQuinoa-divider.png);
 
-$on-bigphone:         375px;
+$on-bigphone:         430px;
 $on-tablet:           768px;
-$on-laptop:           1200px;
-$on-desktop:          1200px;
+$on-laptop:           1024px;
+$on-desktop:          1024px;
