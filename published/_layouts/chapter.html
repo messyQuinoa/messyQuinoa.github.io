@@ -1,0 +1,88 @@
+---
+layout: default
+---
+{% for novel in site.novels %}
+  {% if novel.slug == page.slug %}
+    {% assign curr_novel = novel %}
+  {% endif %}
+{% endfor %}
+
+
+<main class="home">
+
+    <div class="chapter-bread-crumb">
+      {% assign current_novel = site.novels | where: "slug", page.slug | first %}
+      {% if current_novel %}
+        <h2>
+          <a href="{{ "/" | prepend: site.baseurl }}">Home > </a>
+          <a href="{{curr_novel.url}}">{{ current_novel.full-title }} > </a>
+          Volume {{ page.volume }} - Chapter {{ page.chapter }}
+        </h2>
+    {% endif %}
+  </div>
+
+  <div class="width-controls">
+    <button onclick="setWidth('30rem')">Narrow</button>
+    <button onclick="setWidth('40rem')">Medium</button>
+    <button onclick="setWidth('50rem')">Wide</button>
+  </div>
+
+<script>
+  function setWidth(width) {
+    document.querySelector('.chapter').style.maxWidth = width;
+    localStorage.setItem('textWidth', width);
+  }
+
+  // Apply saved width on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    const saved = localStorage.getItem('textWidth');
+    if (saved) {
+      document.querySelector('.chapter').style.maxWidth = saved;
+    }
+  });
+</script>
+
+  <div class="chapter">
+    {{ content }}
+  </div>
+
+  {% assign filtered_chapters = site.chapters | where: "slug", page.slug %}
+  {% assign next_chapter = nil %}
+  {% assign prev_chapter = nil %}
+
+  {% for chapter in filtered_chapters %}
+    {% if chapter.url == page.url %}
+      {% unless forloop.first %}
+        {% assign prev_index = forloop.index0 | minus: 1 %}
+        {% assign prev_chapter = filtered_chapters[prev_index] %}
+      {% endunless %}
+      {% unless forloop.last %}
+        {% assign next_index = forloop.index0 | plus: 1 %}
+        {% assign next_chapter = filtered_chapters[next_index] %}
+      {% endunless %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+  <div style="display: flex; justify-content: space-between; width: 100%;">
+    {% if prev_chapter %}
+      <a href="{{ prev_chapter.url }}" class="chapter-link">Previous: Chapter {{ prev_chapter.chapter }}</a>
+    {% else %}
+      <span></span> <!-- Empty placeholder to maintain spacing -->
+    {% endif %}
+    
+    {% if next_chapter %}
+      <a href="{{ next_chapter.url }}" class="chapter-link">Next: Chapter {{ next_chapter.chapter }}</a>
+    {% else %}
+      <span></span> <!-- Empty placeholder to maintain spacing -->
+    {% endif %}
+  </div>
+
+</main>
+
+
+<hr class="brand">
+
+
+
+

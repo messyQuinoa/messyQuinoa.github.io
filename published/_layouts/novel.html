@@ -1,0 +1,36 @@
+---
+layout: default
+---
+
+<main class="home">
+
+  <div class="chapter-bread-crumb">
+    {% if page.full-title %}
+      <h2>
+        <a href="{{ "/" | prepend: site.baseurl }}">Home</a>
+        &nbsp; > {{ page.full-title }}
+      </h2>
+    {% endif %}
+  </div>
+
+  <div class="novel-info">
+    <img src={{page.cover}} alt="{{page.full-title}}">
+    <div>
+      <p><em>{{ page.blurb }}</em></p>
+      <p class="novel-meta">First published: {{ page.first-published }}</p>
+      <p class="novel-meta">Last updated: {{ page.last-updated }}</p>
+    </div>
+  </div>
+
+  <div class="grid-container-fluid">
+    {% assign filtered_chapters = site.chapters | where: "slug", page.slug %}
+    {% for chapter in filtered_chapters %}
+      <div>
+        <a href="{{ chapter.url | absolute_url }}">Vol {{ chapter.volume | prepend: '00' | slice: -2, 2 }} - Ch {{ chapter.chapter | prepend: '00' | slice: -2, 2}}</a>
+      </div>
+    {% endfor %}
+  </div>
+
+</main>
+
+<hr class="brand">
